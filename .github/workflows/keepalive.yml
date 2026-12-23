@@ -1,0 +1,13 @@
+name: Keep VideoVault Server Awake 24/7
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping VideoVault Backend
+        run: curl -fsS --max-time 30 https://videovault-backend-eus4.onrender.com/api/ping || true
